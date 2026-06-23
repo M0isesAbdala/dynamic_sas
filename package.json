@@ -1,0 +1,25 @@
+{
+  "name": "abdala-dynamic-sas",
+  "version": "1.0.0",
+  "description": "Projeto desenvolvido para raspberry pi 2",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "bun run ./src/index.ts",
+    "build": "bun build --target=node --format=esm --bundle ./src/index.ts --minify-whitespace --minify-identifiers --minify-syntax --outfile=dist/index.js",
+    "compile": "bun build --compile --bundle --target=bun-windows-x64 ./src/index.js --minify=false --outfile ravenServer",
+    "test:api": "bun test tests/endpoints --timeout 30000"
+  },
+  "author": "Moisés Abdala de Sousa Filho",
+  "license": "ISC",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "abdala-schedule": "M0isesAbdala/abdala-schedule"
+  }
+}
