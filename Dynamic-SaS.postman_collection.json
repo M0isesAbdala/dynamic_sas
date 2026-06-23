@@ -1,0 +1,389 @@
+{
+  "info": {
+    "_postman_id": "778b0583-c70b-43b1-8829-1e9f404ec7b2",
+    "name": "Dynamic-SaS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51782057",
+    "_collection_link": "https://go.postman.co/collection/51782057-778b0583-c70b-43b1-8829-1e9f404ec7b2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "publish service",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "import http from 'http';\r\n\r\nconst SERVER = http.createServer((request, response) => {\r\n    response.writeHead(200);\r\n    response.end('test', 'utf-8');\r\n});\r\n\r\nSERVER.listen(4000, () => {\r\n    console.log('server on');\r\n})",
+          "options": {
+            "raw": {
+              "language": "javascript"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/publishService/test.js",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "publishService",
+            "test.js"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "schedule",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"type\": \"ONCE\",\r\n    \"parameter\": {\r\n        \"d\": 24,\r\n        \"hh\": 10,\r\n        \"mm\": 45,\r\n        \"ss\": 40\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/schedule/index.js",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "schedule",
+            "index.js"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "exec service",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/execService/test?timeout=1000",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "execService",
+            "test"
+          ],
+          "query": [
+            {
+              "key": "timeout",
+              "value": "1000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "exec server",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/execServer/index",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "execServer",
+            "index"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "exec",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "echo Hello World",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/exec",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "exec"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "list schedule",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/listSchedule",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "listSchedule"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "example schedule",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/exampleSchedule?type=OPEN_CLOSE",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "exampleSchedule"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "OPEN_CLOSE"
+            },
+            {
+              "key": "isDays",
+              "value": "false",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get service",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/service/index",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "service",
+            "index"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "list services",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/listServices",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "listServices"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stop service",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/stopService/index",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "stopService",
+            "index"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stop all services",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/stopService",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "stopService"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "example schedule",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/exampleSchedule",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "exampleSchedule"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "clean schedule",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cleanSchedule",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cleanSchedule"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "remove service",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/removeService/index.js",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "removeService",
+            "index.js"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}

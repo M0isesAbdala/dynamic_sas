@@ -1,8 +1,9 @@
 import http from 'http';
 import path from 'path';
 import fs from 'fs';
-import { createEventSchedule, type CallBackHandler, type HttpMethod, type ResponseClientScheduleEventsUnion } from '../pathsResolver';
-import { httpMethodVerification, pathResolver, resolverRequestBody, type InternalPath } from '../tools';
+import { type CallBackHandler, type ResponseClientScheduleEventsUnion } from '../pathsResolver';
+import { resolverRequestBody, type InternalPath } from '../tools';
+import { createEventSchedule } from './createEventSchedule';
 
 export const schedule: CallBackHandler = (url: InternalPath, request: http.IncomingMessage, response: http.ServerResponse<http.IncomingMessage>): Promise<void> => {
     return new Promise<void>(async function (resolve, reject) {
